@@ -26,8 +26,11 @@ jobs:
 
       - name: Generate Android project files
         run: |
-          cp lib/main.dart /tmp/main.dart.bak
+          MAIN_FILE=$(find . -name "main.dart" | head -n 1)
+          echo "Found main.dart at: $MAIN_FILE"
+          cp "$MAIN_FILE" /tmp/main.dart.bak
           flutter create . --platforms=android
+          mkdir -p lib
           cp /tmp/main.dart.bak lib/main.dart
 
       - name: Get packages
