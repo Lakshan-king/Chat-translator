@@ -25,25 +25,10 @@ jobs:
           channel: 'stable'
 
       - name: Generate Android project files
-         name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-
-      - name: Generate Android project files
-        run: flutter create . --platforms=android
-
-      - name: Get packages
-        run: flutter pub get
-
-      - name: Build APK
-        run: flutter build apk --release
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: chat-translator-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+        run: |
+          cp lib/main.dart /tmp/main.dart.bak
+          flutter create . --platforms=android
+          cp /tmp/main.dart.bak lib/main.dart
 
       - name: Get packages
         run: flutter pub get
